@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description"
+    content="Damaged Stock Management System for Shyama Watch and Electronics. Track, manage, and report defective stock items efficiently.">
+  <meta name="theme-color" content="#f0a500">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Shyama Watch">
+
+  <title>Shyama Watch & Electronics — Damaged Stock Manager</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="app-container">
+
+    <!-- ===== HEADER / NAVBAR (hidden on login) ===== -->
+    <header class="app-header section-hidden" id="app-header">
+      <div class="header-inner">
+        <div class="header-brand">
+          <img src="logo.png" alt="Shyama Watch Logo" class="header-logo">
+          <h1 class="header-title"><span>Shyama</span> Watch & Electronics</h1>
+        </div>
+        <div class="header-user">
+          <div class="header-user-info">
+            <div class="header-user-name" id="header-user-name">User</div>
+            <span class="header-user-role role-staff" id="header-user-role">STAFF</span>
+          </div>
+          <button class="btn-change-password" id="btn-change-password" style="display: none;">
+            🔑 <span class="hide-mobile">Password</span>
+          </button>
+          <button class="btn-logout" id="btn-logout">
+            🚪 Logout
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== LOGIN SECTION ===== -->
+    <section class="login-section" id="login-section">
+      <div class="login-wrapper">
+        <div class="login-brand">
+          <img src="logo.png" alt="Shyama Watch & Electronics" class="login-brand-logo">
+          <h1><span>Shyama</span> Watch & Electronics</h1>
+          <p>Damaged Stock Management System</p>
+        </div>
+
+        <div class="login-card">
+          <h2>Sign In</h2>
+
+          <div class="login-error" id="login-error"></div>
+
+          <form id="login-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="login-userid">User ID</label>
+              <input type="text" class="form-input" id="login-userid" placeholder="Enter your User ID"
+                autocomplete="username" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="login-password">Password</label>
+              <div class="password-wrapper">
+                <input type="password" class="form-input" id="login-password" placeholder="Enter your password"
+                  autocomplete="current-password" required>
+                <button type="button" class="password-toggle" id="login-password-toggle">👁</button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="btn-login">
+              🔐 Sign In
+            </button>
+          </form>
+
+
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content">
+      <!-- Staff Dashboard -->
+      <section id="staff-section" class="section-hidden">
+        <!-- Populated by staff.js -->
+      </section>
+
+      <!-- Admin Dashboard -->
+      <section id="admin-section" class="section-hidden">
+        <!-- Populated by admin.js -->
+      </section>
+    </main>
+
+    <!-- ===== MODAL OVERLAY ===== -->
+    <div class="modal-overlay" id="modal-overlay"></div>
+
+    <!-- ===== TOAST NOTIFICATIONS ===== -->
+    <div class="toast-container" id="toast-container"></div>
+
+  </div>
+
+  <!-- ===== FIREBASE SDK (must load before app scripts) ===== -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+  <!-- ===== SCRIPTS (order matters: firebase-config → db → auth → app → staff → admin) ===== -->
+  <script src="firebase-config.js"></script>
+  <script src="db.js"></script>
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+  <script src="staff.js"></script>
+  <script src="admin.js"></script>
+</body>
+
+</html>
