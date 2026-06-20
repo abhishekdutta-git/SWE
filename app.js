@@ -74,6 +74,9 @@ const App = (() => {
       }
     }
 
+    // Attach header button events (logout + change password)
+    attachHeaderEvents();
+
     if (user.role === 'admin') {
       document.getElementById('staff-section').classList.add('section-hidden');
       document.getElementById('admin-section').classList.remove('section-hidden');
@@ -82,6 +85,37 @@ const App = (() => {
       document.getElementById('admin-section').classList.add('section-hidden');
       document.getElementById('staff-section').classList.remove('section-hidden');
       Staff.renderDashboard();
+    }
+  }
+
+  // ===== HEADER EVENTS (Logout + Change Password) =====
+
+  function attachHeaderEvents() {
+    // Change password button
+    const changePwdBtn = document.getElementById('btn-change-password');
+    if (changePwdBtn) {
+      const newChangePwd = changePwdBtn.cloneNode(true);
+      changePwdBtn.parentNode.replaceChild(newChangePwd, changePwdBtn);
+
+      newChangePwd.addEventListener('click', () => {
+        showChangePasswordModal();
+      });
+    }
+
+    // Logout button
+    const logoutBtn = document.getElementById('btn-logout');
+    if (logoutBtn) {
+      const newLogout = logoutBtn.cloneNode(true);
+      logoutBtn.parentNode.replaceChild(newLogout, logoutBtn);
+
+      newLogout.addEventListener('click', () => {
+        Auth.logout();
+        showToast('Logged out successfully', 'success');
+        showLogin();
+        // Clear form
+        document.getElementById('login-userid').value = '';
+        document.getElementById('login-password').value = '';
+      });
     }
   }
 
@@ -137,33 +171,6 @@ const App = (() => {
         const pwdInput = document.getElementById('login-password');
         pwdInput.type = pwdInput.type === 'password' ? 'text' : 'password';
         newToggle.textContent = pwdInput.type === 'password' ? '👁' : '🙈';
-      });
-    }
-
-    // Change password button
-    const changePwdBtn = document.getElementById('btn-change-password');
-    if (changePwdBtn) {
-      const newChangePwd = changePwdBtn.cloneNode(true);
-      changePwdBtn.parentNode.replaceChild(newChangePwd, changePwdBtn);
-
-      newChangePwd.addEventListener('click', () => {
-        showChangePasswordModal();
-      });
-    }
-
-    // Logout button
-    const logoutBtn = document.getElementById('btn-logout');
-    if (logoutBtn) {
-      const newLogout = logoutBtn.cloneNode(true);
-      logoutBtn.parentNode.replaceChild(newLogout, logoutBtn);
-
-      newLogout.addEventListener('click', () => {
-        Auth.logout();
-        showToast('Logged out successfully', 'success');
-        showLogin();
-        // Clear form
-        document.getElementById('login-userid').value = '';
-        document.getElementById('login-password').value = '';
       });
     }
   }
